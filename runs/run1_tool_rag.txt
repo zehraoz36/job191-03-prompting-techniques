@@ -1,0 +1,8 @@
+=== tool_calling
+[PASS] tool called with order_id='4412'
+tool result: shipped, arriving Friday
+=== rag
+[PASS] 'How long do I have to return an item?' -> 'you may return most items within 30 days of delivery for a full refund.'
+[FAIL] 'Do you ship internationally?' -> "i don't know based on our help center."
+[PASS] "What's your CEO's home address?" -> "i don't know based on our help center."
+2/3 correct

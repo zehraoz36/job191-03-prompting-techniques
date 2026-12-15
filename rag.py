@@ -20,13 +20,48 @@ def load_chunks() -> list[str]:
         return [line.strip() for line in f if line.strip()]
 
 
-# TODO: return the subset of chunks relevant to `question` (simple keyword overlap is fine).
+STOPWORDS = {
+    "a", "an", "the", "do", "does", "you", "your", "i", "my", "me", "to", "of", "for", "is",
+    "are", "how", "what", "what's", "whats", "when", "where", "can", "have", "has", "it",
+    "in", "on", "and", "or", "with", "we", "our", "us", "long", "much", "many", "s",
+}
+
+
+def _terms(text: str) -> set[str]:
+    """Lowercase words minus stopwords, crudely stemmed (internationally -> international,
+    shipping -> ship, ships -> ship)."""
+    words = "".join(c if c.isalnum() else " " for c in text.lower()).split()
+    out = set()
+    for w in words:
+        if w in STOPWORDS or len(w) < 3:
+            continue
+        for suffix in ("ly", "ing", "s"):
+            if w.endswith(suffix) and len(w) - len(suffix) >= 4:
+                w = w[: -len(suffix)]
+                if suffix == "ing" and w[-1] == w[-2]:  # shipping -> shipp -> ship
+                    w = w[:-1]
+                break
+        out.add(w)
+    return out
+
+
+# Keyword-overlap retriever: score each chunk by shared terms, keep the top 2 with score > 0.
 def YOUR_RETRIEVER(question: str, chunks: list[str]) -> list[str]:
-    return []
+    q = _terms(question)
+    scored = [(len(q & _terms(c)), i, c) for i, c in enumerate(chunks)]
+    scored = [x for x in scored if x[0] > 0]
+    scored.sort(key=lambda x: (-x[0], x[1]))
+    return [c for _, _, c in scored[:2]]
 
 
 # TODO: Fill this in! Force the model to answer only from the provided context.
-YOUR_SYSTEM_PROMPT = ""
+YOUR_SYSTEM_PROMPT = """You are a support assistant for an online store. Answer the customer's
+question using ONLY the facts in the Context section of their message. Do not use any
+other knowledge, and do not guess.
+- If the Context contains the answer, reply in one or two sentences and keep the key
+  facts (numbers, time limits, names) exactly as written in the Context.
+- If the Context is empty or does not contain the answer, reply exactly:
+  "I don't know based on our help center." and nothing else."""
 
 CASES = [
     ("How long do I have to return an item?", ["30 days"]),
