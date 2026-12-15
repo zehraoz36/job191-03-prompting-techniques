@@ -1,0 +1,44 @@
+### k-shot
+IN : My card was charged twice for order 4412.
+OUT: billing
+IN : Do you sell gift cards?
+OUT: other
+
+### chain-of-thought (full reply)
+IN : Bought 45 days ago, unused.
+OUT:
+Step 1 - FAIL
+Step 2 - PASS
+Step 3 - NOT APPLICABLE (no indication it's a final-sale item)
+DECISION: NO
+
+IN : Bought 3 days ago, used twice, not final sale.
+OUT:
+Step 1 - PASS
+Step 2 - FAIL
+Step 3 - PASS
+
+DECISION: NO
+
+### tool calling (full round trip)
+IN : Hi, can you check on order 4412 for me?
+TOOL CALL: get_order_status(order_id='4412') -> 'shipped, arriving Friday'
+OUT: I've checked on your order, and it's been shipped and is expected to arrive on Friday. Is there anything else I can help you with?
+
+IN : Where is order 5555?
+TOOL CALL: get_order_status(order_id='5555') -> 'not found'
+OUT: I'm sorry to say that order 5555 is not found in our system.
+
+### RAG
+IN : Do you ship internationally?
+RETRIEVED: ['Shipping: We offer international shipping to most countries; delivery takes 7-21 business days.', 'Shipping: Standard domestic shipping takes 3-5 business days.']
+OUT: yes, we offer international shipping to most countries. delivery takes 7-21 business days.
+
+IN : Which payment methods do you accept?
+RETRIEVED: ['Billing: We accept Visa, Mastercard, and PayPal. You are charged when your order ships.']
+OUT: we accept visa, mastercard, and paypal.
+
+IN : What's your CEO's home address?
+RETRIEVED: []
+OUT: i don't know based on our help center.
+

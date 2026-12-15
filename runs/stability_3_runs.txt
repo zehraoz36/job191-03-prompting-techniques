@@ -1,0 +1,12 @@
+run1 k_shot_prompting: 4/4 correct
+run1 chain_of_thought: 3/3 correct
+run1 tool_calling: [PASS] tool called with order_id='4412'
+run1 rag: 3/3 correct
+run2 k_shot_prompting: 4/4 correct
+run2 chain_of_thought: 3/3 correct
+run2 tool_calling: [PASS] tool called with order_id='4412'
+run2 rag: 3/3 correct
+run3 k_shot_prompting: 4/4 correct
+run3 chain_of_thought: 3/3 correct
+run3 tool_calling: [PASS] tool called with order_id='4412'
+run3 rag: 3/3 correct
