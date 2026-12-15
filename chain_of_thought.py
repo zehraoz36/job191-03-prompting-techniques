@@ -18,7 +18,21 @@ POLICY = """Refund policy:
 """
 
 # TODO: Fill this in! Encourage step-by-step reasoning, ending with DECISION: YES/NO.
-YOUR_SYSTEM_PROMPT = ""
+YOUR_SYSTEM_PROMPT = """You decide whether a customer's order is eligible for a refund under the
+refund policy below. Think step by step, checking every rule in order:
+
+Step 1 - Days since purchase: is it 30 days or fewer? (If the order doesn't say, assume
+the rule is met.)
+Step 2 - Condition: is the item unused / in original condition? (If not stated, assume
+it is.)
+Step 3 - Final sale: is it a final-sale item? Final-sale items are NEVER refundable.
+
+Write one short line per step, each ending in PASS or FAIL.
+The order is eligible only if all three steps PASS.
+
+The very last line of your reply must be exactly one of these, with nothing after it:
+DECISION: YES
+DECISION: NO"""
 
 CASES = [
     ("Bought 10 days ago, unused, not final sale.", "YES"),

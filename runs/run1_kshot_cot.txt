@@ -1,0 +1,11 @@
+=== k_shot_prompting
+[PASS] 'My card was charged twice for order 4412.' -> got 'billing', expected 'billing'
+[PASS] "Where is my package? It's been two weeks." -> got 'shipping', expected 'shipping'
+[PASS] 'I want to send the shoes back for a refund.' -> got 'returns', expected 'returns'
+[PASS] 'The app crashes every time I open my cart.' -> got 'technical', expected 'technical'
+4/4 correct
+=== chain_of_thought
+[PASS] 'Bought 10 days ago, unused, not final sale.' -> YES, expected YES
+[PASS] 'Bought 45 days ago, unused.' -> NO, expected NO
+[PASS] 'Bought 5 days ago but it was a final-sale item.' -> NO, expected NO
+3/3 correct
