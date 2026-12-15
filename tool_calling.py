@@ -26,11 +26,22 @@ TOOLS = [
         "type": "function",
         "function": {
             "name": "get_order_status",
-            "description": "",  # TODO
+            "description": (
+                "Look up the current status of a customer's order in the store database. "
+                "Call this whenever the customer asks about an order, delivery or "
+                "shipment and gives an order number. Returns a short status text, or "
+                "'not found'."
+            ),
             "parameters": {
                 "type": "object",
                 "properties": {
-                    "order_id": {"type": "string", "description": ""},  # TODO
+                    "order_id": {
+                        "type": "string",
+                        "description": (
+                            "The order number exactly as written by the customer, digits "
+                            "only, without '#' or the word 'order' (e.g. '4412')."
+                        ),
+                    },
                 },
                 "required": ["order_id"],
             },
@@ -39,7 +50,11 @@ TOOLS = [
 ]
 
 # TODO: Fill this in! Tell the model to look up the order before answering.
-YOUR_SYSTEM_PROMPT = ""
+YOUR_SYSTEM_PROMPT = """You are a support assistant for an online store.
+You cannot see order data yourself. When the customer mentions an order number, you MUST
+first call the get_order_status tool with that number before answering. Never guess or
+invent an order status. After the tool returns, answer in one or two friendly sentences
+using the returned status. If the customer gives no order number, ask for it."""
 
 
 def run() -> bool:
